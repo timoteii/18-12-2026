@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8fc" />
+    <meta name="description" content="Маленькая история для Софы от Тимы. 18.12.2026" />
+    <title>Софе от Тимы - 18.12.2026</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-wash" aria-hidden="true"></div>
+    <div class="petal-field" id="petal-field" aria-hidden="true"></div>
+    <main class="experience" id="experience">
+      <section class="scene scene--intro is-active" id="intro" aria-labelledby="intro-title">
+        <p class="date-chip">18 декабря 2026</p>
+        <div class="intro-sticker sticker--one" aria-hidden="true">+</div>
+        <div class="intro-sticker sticker--two" aria-hidden="true">!</div>
+        <div class="intro-art" aria-hidden="true">
+          <span class="intro-flower intro-flower--left"></span>
+          <span class="intro-flower intro-flower--middle"></span>
+          <span class="intro-flower intro-flower--right"></span>
+          <span class="ribbon ribbon--left"></span>
+          <span class="ribbon ribbon--right"></span>
+        </div>
+        <p class="eyebrow">от Тимы, с нежностью</p>
+        <h1 id="intro-title">Софа-<br />милость</h1>
+        <p class="intro-copy">У тебя сегодня важное 18-летие.<br />А у меня для тебя маленькая история.</p>
+        <button class="button button--dark" type="button" data-go="warmup">
+          <span>Открыть историю</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+        <p class="tiny-note">Открывай медленно. Тут всё не просто так.</p>
+      </section>
+
+      <section class="scene scene--warmup" id="warmup" aria-labelledby="warmup-title" hidden>
+        <div class="progress" aria-label="Глава 1 из 5"><span class="is-filled"></span><span></span><span></span><span></span><span></span></div>
+        <p class="eyebrow">глава первая</p>
+        <h2 id="warmup-title">Немного о нас</h2>
+        <p class="scene-copy">Мы знакомы не так давно, но рядом с тобой уже как-то очень по-настоящему.</p>
+        <div class="two-months" aria-label="Два месяца вместе">
+          <span>2</span>
+          <p>месяца<br /><b>вместе</b></p>
+          <span class="two-months__heart" aria-hidden="true">♥</span>
+        </div>
+        <p class="scene-copy scene-copy--small">С тобой одинаково приятно никуда не идти, вкусно есть и просто быть рядом. Это очень ценно.</p>
+        <button class="button button--pink" type="button" data-go="catch">
+          <span>Узнать дальше</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <section class="scene scene--catch" id="catch" aria-labelledby="catch-title" hidden>
+        <div class="progress" aria-label="Глава 2 из 5"><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span><span></span></div>
+        <p class="eyebrow">маленькое задание</p>
+        <h2 id="catch-title">Поймай<br />три сердечка</h2>
+        <p class="scene-copy">Они ускользают, как мои попытки выглядеть спокойным рядом с тобой.</p>
+        <div class="heart-game" id="heart-game" aria-label="Поймай три сердца">
+          <button class="catch-heart catch-heart--one" type="button" aria-label="Поймать первое сердце">♥</button>
+          <button class="catch-heart catch-heart--two" type="button" aria-label="Поймать второе сердце">♥</button>
+          <button class="catch-heart catch-heart--three" type="button" aria-label="Поймать третье сердце">♥</button>
+          <p class="heart-score" aria-live="polite"><b id="heart-count">0</b> / 3 поймано</p>
+        </div>
+        <div class="secret-note" id="secret-note" hidden>
+          <span aria-hidden="true">✦</span>
+          <p>Ты уже официально<br /><b>моя любимость.</b></p>
+        </div>
+        <button class="button button--dark" id="to-bouquet" type="button" data-go="bouquet" disabled>
+          <span>Открыть подсказку</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <section class="scene scene--bouquet" id="bouquet" aria-labelledby="bouquet-title" hidden>
+        <div class="progress" aria-label="Глава 3 из 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span></div>
+        <p class="eyebrow">главный подарок</p>
+        <h2 id="bouquet-title">Раскрой<br />цветочки</h2>
+        <p class="scene-copy">Нажми на пять лепестков. В каждом спрятано чуть-чуть от меня.</p>
+        <div class="bouquet-wrap">
+          <p class="bouquet-count" aria-live="polite"><b id="petal-count">0</b> / 5 лепестков</p>
+          <div class="bouquet" id="bouquet" aria-label="Интерактивный букет">
+            <button class="bouquet-petal bouquet-petal--1" type="button" data-word="забота" aria-label="Открыть лепесток"></button>
+            <button class="bouquet-petal bouquet-petal--2" type="button" data-word="тепло" aria-label="Открыть лепесток"></button>
+            <button class="bouquet-petal bouquet-petal--3" type="button" data-word="милость" aria-label="Открыть лепесток"></button>
+            <button class="bouquet-petal bouquet-petal--4" type="button" data-word="время" aria-label="Открыть лепесток"></button>
+            <button class="bouquet-petal bouquet-petal--5" type="button" data-word="любовь" aria-label="Открыть лепесток"></button>
+            <span class="bouquet-center" aria-hidden="true">♥</span>
+            <span class="bouquet-stem bouquet-stem--one" aria-hidden="true"></span>
+            <span class="bouquet-stem bouquet-stem--two" aria-hidden="true"></span>
+            <span class="bouquet-stem bouquet-stem--three" aria-hidden="true"></span>
+            <span class="bouquet-ribbon" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="petal-word" id="petal-word" aria-live="polite">прикоснись к лепестку</div>
+        <div class="bouquet-reveal" id="bouquet-reveal" hidden>
+          <p class="eyebrow">теперь ты знаешь</p>
+          <p>Этот букет делался для тебя<br /><b>35 часов.</b></p>
+        </div>
+        <button class="button button--dark" id="to-pause" type="button" data-go="pause" disabled>
+          <span>Я хочу увидеть его</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <section class="scene scene--pause" id="pause" aria-labelledby="pause-title" hidden>
+        <div class="pause-frame">
+          <p class="pause-sign">пауза</p>
+          <div class="gift-spark gift-spark--one" aria-hidden="true">✦</div>
+          <div class="gift-spark gift-spark--two" aria-hidden="true">✦</div>
+          <div class="pause-bow" aria-hidden="true"></div>
+          <p class="eyebrow">самое важное - вживую</p>
+          <h2 id="pause-title">Сейчас<br />не листай</h2>
+          <p class="scene-copy">Тима хочет вручить тебе кое-что сам.<br />Посмотри на него.</p>
+          <button class="button button--pink" type="button" data-go="after">
+            <span>Тима сказал: можно</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene scene--after" id="after" aria-labelledby="after-title" hidden>
+        <div class="progress" aria-label="Глава 4 из 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span></div>
+        <p class="eyebrow">а теперь второй уровень</p>
+        <h2 id="after-title">И это ещё<br />не всё</h2>
+        <p class="scene-copy">У букета есть компания. Остальные подарки ждут своей очереди.</p>
+        <button class="gift-box" id="gift-box" type="button" aria-expanded="false">
+          <span class="gift-box__lid" aria-hidden="true"></span>
+          <span class="gift-box__body" aria-hidden="true"></span>
+          <span class="gift-box__ribbon gift-box__ribbon--v" aria-hidden="true"></span>
+          <span class="gift-box__ribbon gift-box__ribbon--h" aria-hidden="true"></span>
+          <span class="gift-box__label">нажми</span>
+        </button>
+        <div class="gift-opened" id="gift-opened" hidden>
+          <p>Остальное - лично от Тимы.<br /><b>И всё с мыслью о тебе.</b></p>
+          <button class="button button--dark" type="button" data-go="cards">
+            <span>Открыть открытки</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene scene--cards" id="cards" aria-labelledby="cards-title" hidden>
+        <div class="progress" aria-label="Глава 5 из 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
+        <p class="eyebrow">нажми на стрелочку</p>
+        <h2 id="cards-title">Несколько<br />слов для тебя</h2>
+        <div class="postcard-stage">
+          <article class="postcard is-current" data-card="0">
+            <span class="card-number">01</span>
+            <p>Мы знакомы не так давно, но я уже понимаю: эта связь - надолго.</p>
+          </article>
+          <article class="postcard" data-card="1" hidden>
+            <span class="card-number">02</span>
+            <p>Я очень ценю тебя: как человека, как свою девушку и просто как Софу-милость.</p>
+          </article>
+          <article class="postcard" data-card="2" hidden>
+            <span class="card-number">03</span>
+            <p>Мне хотелось, чтобы к твоим 18 подарки были нужными, приятными и от самого сердца.</p>
+          </article>
+          <article class="postcard postcard--last" data-card="3" hidden>
+            <span class="card-number">04</span>
+            <p>Я очень люблю тебя.<br /><b>С днём рождения, любимость.</b></p>
+            <span class="card-signature">Тима</span>
+          </article>
+          <button class="icon-button" id="next-card" type="button" title="Следующая открытка" aria-label="Следующая открытка">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="card-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span></div>
+        <button class="text-button" id="to-memories" type="button" data-go="memories">Открыть воспоминания <i data-lucide="arrow-down" aria-hidden="true"></i></button>
+      </section>
+
+      <section class="scene scene--memories" id="memories" aria-labelledby="memories-title" hidden>
+        <p class="eyebrow">наша маленькая полка памяти</p>
+        <h2 id="memories-title">Чтобы<br />осталось с нами</h2>
+        <div class="memory-grid">
+          <figure class="memory memory--one">
+            <div class="memory-photo">
+              <img src="assets/memory-1.jpg" alt="Софа и Тима" />
+              <span class="memory-placeholder">ваше фото №1</span>
+            </div>
+            <figcaption>первое из многих «мы»</figcaption>
+          </figure>
+          <figure class="memory memory--two">
+            <div class="memory-photo">
+              <img src="assets/memory-2.jpg" alt="Софа и Тима" />
+              <span class="memory-placeholder">ваше фото №2</span>
+            </div>
+            <figcaption>и пусть их будет много</figcaption>
+          </figure>
+        </div>
+        <div class="vlog-shell" id="vlog-shell">
+          <div class="vlog-placeholder">
+            <i data-lucide="clapperboard" aria-hidden="true"></i>
+            <p>Здесь будет мини-влог<br />о том, как появился букет</p>
+          </div>
+        </div>
+        <p class="end-note">18.12.2026<br /><b>сделано Тимом для Софы</b></p>
+        <button class="icon-button icon-button--up" id="restart" type="button" title="Вернуться в начало" aria-label="Вернуться в начало">
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+        </button>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="media-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
