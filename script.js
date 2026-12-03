@@ -37,6 +37,7 @@ document.querySelectorAll('.catch-heart').forEach((heart) => {
     if (heart.classList.contains('is-caught')) return;
 
     heart.classList.add('is-caught');
+    heart.disabled = true;
     const caught = document.querySelectorAll('.catch-heart.is-caught').length;
     heartCount.textContent = caught;
     makeBurst(heart.getBoundingClientRect(), '♥');
@@ -51,19 +52,19 @@ document.querySelectorAll('.catch-heart').forEach((heart) => {
 
 document.querySelectorAll('.bouquet-petal').forEach((petal) => {
   petal.addEventListener('click', () => {
+    petalWord.textContent = petal.dataset.word;
     if (petal.classList.contains('is-open')) return;
 
     petal.classList.add('is-open');
+    petal.setAttribute('aria-label', petal.dataset.word);
     const opened = document.querySelectorAll('.bouquet-petal.is-open').length;
     petalCount.textContent = opened;
-    petalWord.textContent = petal.dataset.word;
     makeBurst(petal.getBoundingClientRect(), '✦');
 
     if (opened === 5) {
       bouquetReveal.hidden = false;
       toPause.disabled = false;
-      petalWord.textContent = 'всё это - для тебя';
-      showToast('Букет готов к вручению.');
+      showToast('Всё это — для тебя');
     }
   });
 });
@@ -82,21 +83,39 @@ giftBox.addEventListener('click', () => {
 const cards = [...document.querySelectorAll('.postcard')];
 const dots = [...document.querySelectorAll('.card-dots span')];
 const nextCard = document.querySelector('#next-card');
+const photosLabel = document.querySelector('#photos-label');
+const rereadCards = document.querySelector('#reread-cards');
 let cardIndex = 0;
 
-nextCard.addEventListener('click', () => {
+function showCard(index) {
   cards[cardIndex].hidden = true;
   cards[cardIndex].classList.remove('is-current');
-  cardIndex = (cardIndex + 1) % cards.length;
+  cardIndex = index;
   cards[cardIndex].hidden = false;
   cards[cardIndex].classList.add('is-current');
   dots.forEach((dot, index) => dot.classList.toggle('is-active', index === cardIndex));
-  nextCard.setAttribute('aria-label', cardIndex === cards.length - 1 ? 'Прочитать первую открытку снова' : 'Следующая открытка');
+  const isLast = cardIndex === cards.length - 1;
+  photosLabel.hidden = !isLast;
+  rereadCards.hidden = !isLast;
+  nextCard.title = isLast ? photosLabel.textContent : 'Следующая открытка';
+  nextCard.setAttribute('aria-label', nextCard.title);
+}
+
+nextCard.addEventListener('click', () => {
+  if (cardIndex === cards.length - 1) {
+    showScene('memories');
+    return;
+  }
+  showCard(cardIndex + 1);
+});
+
+rereadCards.addEventListener('click', () => {
+  showCard(0);
+  nextCard.focus();
 });
 
 document.querySelector('#restart').addEventListener('click', () => {
-  showScene('intro');
-  showToast('Возвращаемся в самое начало.');
+  window.location.reload();
 });
 
 function makeBurst(rect, symbol) {

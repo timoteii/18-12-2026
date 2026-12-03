@@ -42,7 +42,7 @@
         <p class="eyebrow">Глава первая</p>
         <h2 id="warmup-title">Немного о нас</h2>
         <p class="scene-copy">Мы знакомы не так давно, но рядом с тобой уже как-то очень по-настоящему.</p>
-        <div class="two-months" aria-label="Два месяца вместе">
+        <div class="two-months">
           <span>1,5</span>
           <p>месяца<br /><b>вместе</b></p>
           <span class="two-months__heart" aria-hidden="true">♥</span>
@@ -82,7 +82,7 @@
         <p class="scene-copy">Нажми на пять лепестков. В каждом спрятано чуть-чуть от меня.</p>
         <div class="bouquet-wrap">
           <p class="bouquet-count" aria-live="polite"><b id="petal-count">0</b> / 5 лепестков</p>
-          <div class="bouquet" id="bouquet" aria-label="Интерактивный букет">
+          <div class="bouquet" role="group" aria-label="Интерактивный букет">
             <button class="bouquet-petal bouquet-petal--1" type="button" data-word="забота" aria-label="Открыть лепесток"></button>
             <button class="bouquet-petal bouquet-petal--2" type="button" data-word="тепло" aria-label="Открыть лепесток"></button>
             <button class="bouquet-petal bouquet-petal--3" type="button" data-word="милость" aria-label="Открыть лепесток"></button>
@@ -98,7 +98,7 @@
         <div class="petal-word" id="petal-word" aria-live="polite">Прикоснись к лепестку</div>
         <div class="bouquet-reveal" id="bouquet-reveal" hidden>
           <p class="eyebrow">Теперь ты знаешь</p>
-          <p>Этот букет делался для тебя<br /></p>
+          <p>Этот букет делался для тебя</p>
         </div>
         <button class="button button--dark" id="to-pause" type="button" data-go="pause" disabled>
           <span>Я хочу увидеть его</span>
@@ -166,11 +166,12 @@
             <span class="card-signature">Тима</span>
           </article>
           <button class="icon-button" id="next-card" type="button" title="Следующая открытка" aria-label="Следующая открытка">
-            <i data-lucide="arrow-right" aria-hidden="true"></i>
+            <span id="photos-label" hidden>К нашим фото</span>
+            <i data-lucide="arrow-right" aria-hidden="true">→</i>
           </button>
         </div>
         <div class="card-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span></div>
-        <button class="text-button" id="to-memories" type="button" data-go="memories">Открыть воспоминания <i data-lucide="arrow-down" aria-hidden="true"></i></button>
+        <button class="text-button" id="reread-cards" type="button" hidden>Перечитать открытки</button>
       </section>
 
       <section class="scene scene--memories" id="memories" aria-labelledby="memories-title" hidden>
@@ -199,8 +200,8 @@
           </div>
         </div>
         <p class="end-note">18.12.2026<br /><b>сделано Тимой для Софы</b></p>
-        <button class="icon-button icon-button--up" id="restart" type="button" title="Вернуться в начало" aria-label="Вернуться в начало">
-          <i data-lucide="arrow-up" aria-hidden="true"></i>
+        <button class="icon-button icon-button--up" id="restart" type="button" title="Пройти историю заново" aria-label="Пройти историю заново">
+          <i data-lucide="arrow-up" aria-hidden="true">↑</i>
         </button>
       </section>
     </main>
